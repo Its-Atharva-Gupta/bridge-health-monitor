@@ -150,3 +150,13 @@ def test_settings_merge(tmp_path, monkeypatch):
     settings.save(buzzer={"active_high": False})
     assert settings.load()["buzzer"] == {"gpio": 26, "active_high": False}
     assert settings.load()["servo"]["gpio"] is None
+
+
+def test_qr_address_with_and_without_network(tmp_path, monkeypatch):
+    from bridge_live import __main__ as m
+    monkeypatch.setattr(m.settings, "ROOT", tmp_path)
+    (tmp_path / "hotspot_password.txt").write_text("printed-pass")
+    cfg = settings.deepcopy(settings.DEFAULTS)
+    assert m.has_address("127.0.0.1") and not m.has_address("203.0.113.9")
+    monkeypatch.setattr(m, "has_address", lambda ip: True)
+    assert m.network(cfg) == ("http://10.42.0.1:8080", ("BridgeSHM", "printed-pass"))

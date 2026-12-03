@@ -21,7 +21,11 @@ All commands run on the Pi, in `/opt/bridge-monitor`. Short name for Python: `P=
    - Put on the weight the screen asks for, then `$P -m bridge_live.ctl next`. Repeat.
    - Buzzer and gate stay quiet while recording.
 6. **Train:** `$P -m bridge_live.ctl train`
-7. **Visitors' phones:** `bash tools/hotspot.sh on` (the Pi then leaves your phone's hotspot)
+7. **Visitors' phones, no internet needed. Do this LAST:** Claude on the Pi needs internet and stops while it is on.
+   - Already printed a QR code? `bash tools/hotspot.sh set NAME PASSWORD` with what the code contains
+   - `bash tools/hotspot.sh on`, then `sudo systemctl restart bridge-dashboard`. It comes back by itself after a power cut.
+   - Test with a phone that has mobile data OFF: scan the Wi-Fi code, then the page code
+   - `bash tools/hotspot.sh off` when you need internet again
 8. **Back up, on the laptop:** `bash tools/backup_to_laptop.sh`
 
 Other commands: `$P -m bridge_live.ctl zero | selftest | mute | unmute | gate_open | gate_close | gate_auto | stop`

@@ -18,24 +18,32 @@ from .term import Terminal
 CMD_FILE = Path.home() / "bridge_tests" / "dash_cmd"   # the same file the pitch guide uses
 
 
+HOTSPOT_IP = "10.42.0.1"
+
+
+def has_address(ip):
+    """True if this machine owns the address. Works with no network at all."""
+    with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as s:
+        try:
+            s.bind((ip, 0))
+            return True
+        except OSError:
+            return False
+
+
 def network(cfg):
     """(url, (wifi name, password) or None)"""
-    secret = settings.ROOT / "hotspot_password.txt"
-    s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
-    try:
-        s.connect(("10.255.255.255", 1))               # sends nothing, only picks the network address
-        ip = s.getsockname()[0]
-    except OSError:
-        ip = None
-    finally:
-        s.close()
-    hotspot = Path("/run/bridge-hotspot").exists()
-    if hotspot:
-        ip = "10.42.0.1"
-    if not ip or ip.startswith("127."):
-        return None, None
-    wifi = (cfg["wifi_name"], secret.read_text().strip()) if hotspot and secret.exists() else None
-    return f"http://{ip}:{cfg['web_port']}", wifi
+    if has_address(HOTSPOT_IP):
+        secret = settings.ROOT / "hotspot_password.txt"
+        wifi = (cfg["wifi_name"], secret.read_text().strip()) if secret.exists() else None
+        return f"http://{HOTSPOT_IP}:{cfg['web_port']}", wifi
+    with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as s:
+        try:
+            s.connect(("10.255.255.255", 1))           # sends nothing, only picks the network address
+            ip = s.getsockname()[0]
+        except OSError:
+            return None, None
+    return (None, None) if ip.startswith("127.") else (f"http://{ip}:{cfg['web_port']}", None)
 
 
 def main():
