@@ -13,6 +13,18 @@ Pipeline: **sensors → test cycle files → features → anomaly model → heal
 | `bridge_shm/evaluate.py` | False-alarm and detection rates, model comparison, poster plots |
 | `bridge_shm/sensor_study.py` | Which sensors matter: re-runs the analysis with sensors left out |
 
+## Live system (`bridge_live/`)
+
+The dashboards for the exhibition model: a page on the 2.4 inch ILI9341 display, a page on visitors'
+phones (QR code), a terminal mode on the display, and a 2-of-3 vote between Mahalanobis distance,
+Isolation Forest and One-Class SVM, trained only on the healthy bridge.
+
+- Try it without hardware: `python -m bridge_live --fake`, then open http://localhost:8080
+- Set it up on the real bridge: follow [TOMORROW.md](TOMORROW.md)
+- Wiring lives in `settings.json`, filled in by `tools/pinfinder.py`. **The wiring table further down
+  belongs to the older `bridge_shm` test rig, not to the current model.**
+- Fonts: Newsreader and IBM Plex, SIL Open Font License (texts in `bridge_live/fonts/`)
+
 ## Run it
 
 ```bash

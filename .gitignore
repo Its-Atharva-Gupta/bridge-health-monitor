@@ -4,3 +4,4 @@ __pycache__/
 data/
 rig_config.json
 *.wav
+hotspot_password.txt

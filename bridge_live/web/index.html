@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101214">
+<title>Bridge Health Monitor</title>
+<link rel="icon" href="data:,">
+<link rel="preload" href="/fonts/newsreader-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<script src="/app.js" defer></script>
+</head>
+<body data-level="unknown">
+<div class="top">
+  <header class="wrap bar">
+    <p class="name">Bridge Health Monitor</p>
+    <p class="link" id="link">Connecting</p>
+  </header>
+  <main class="wrap" id="main">
+    <p class="sim" id="sim" hidden>Simulated data. This is a test run, not the real bridge.</p>
+    <h1><span class="plain">The bridge is</span> <em id="title">connecting</em></h1>
+    <p class="reason" id="reason" role="status">Asking the Raspberry Pi for the latest readings.</p>
+
+    <figure class="deck">
+      <svg viewBox="0 45 1000 230" role="img" aria-labelledby="deckcap">
+        <line class="rest" x1="60" y1="110" x2="940" y2="110"/>
+        <path class="support" d="M60 118 l-20 44 h40 z M940 118 l-20 44 h40 z"/>
+        <path class="curve" id="curve" d="M60 110 L940 110"/>
+        <g id="weight" hidden><rect id="weightbox" width="60" height="60"/></g>
+        <circle class="dot" id="dot-mpu_l" r="13" cx="280" cy="110"/>
+        <circle class="dot" id="dot-mpu_r" r="13" cx="720" cy="110"/>
+      </svg>
+      <figcaption id="deckcap">The deck as the two motion sensors feel it right now. The bend is exaggerated so you can see it.</figcaption>
+    </figure>
+
+    <dl class="now">
+      <div class="lead"><dt>Load on the deck</dt><dd id="load">--</dd></div>
+      <div><dt>Tilt, left</dt><dd id="tl">--</dd></div>
+      <div><dt>Tilt, right</dt><dd id="tr">--</dd></div>
+      <div><dt>Last tap</dt><dd id="freq">--</dd></div>
+      <div><dt>Air</dt><dd id="air">--</dd></div>
+      <div><dt>Boom gate</dt><dd id="gate">--</dd></div>
+    </dl>
+  </main>
+</div>
+
+<div class="paper">
+  <section class="wrap vote" aria-labelledby="h-vote">
+    <div>
+      <h2 id="h-vote">Three models <em>vote</em></h2>
+      <p>Each one learned only how the healthy bridge behaves. The bar shows how far this second is from typical. Past the mark, that model calls it unusual. Two of three must agree.</p>
+      <p class="small" id="trained"></p>
+    </div>
+    <ul id="models"><li class="empty">No vote yet.</li></ul>
+  </section>
+
+  <section class="wrap trend" aria-labelledby="h-trend">
+    <h2 id="h-trend">Does the tilt <em>follow the load?</em></h2>
+    <p class="small">Last 5 minutes. On a healthy bridge both lines move together.</p>
+    <svg id="chart" viewBox="0 0 1000 320" preserveAspectRatio="none" role="img" aria-label="Load and average tilt over the last five minutes">
+      <path id="c-load" class="c-load"/><path id="c-tilt" class="c-tilt"/>
+    </svg>
+    <p class="key"><span class="k-load">Load, <b id="k-load">--</b></span><span class="k-tilt">Average tilt, <b id="k-tilt">--</b></span></p>
+  </section>
+
+  <section class="wrap split">
+    <div aria-labelledby="h-sens" role="group">
+      <h2 id="h-sens">Sensors</h2>
+      <ul class="rows" id="sensors"><li>Waiting for the Pi.</li></ul>
+    </div>
+    <div aria-labelledby="h-log" role="group">
+      <h2 id="h-log">What just happened</h2>
+      <ol class="rows" id="events"><li>Nothing yet. Tap the deck and it will appear here.</li></ol>
+    </div>
+  </section>
+  <footer class="wrap"><p>Runs entirely on a Raspberry Pi 5 beside the bridge. No internet needed.</p></footer>
+</div>
+</body>
+</html>
